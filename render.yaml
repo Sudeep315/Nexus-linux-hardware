@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: nexus-linux-hardware
+    runtime: docker
+    plan: free
+    dockerfilePath: ./deployment/Dockerfile
+    dockerContext: .
+    healthCheckPath: /api/health
+    envVars:
+      - key: NEXUS_ENV
+        value: production
+      - key: NEXUS_AI_MODE
+        value: deterministic
+      - key: NEXUS_DB_PATH
+        value: /app/data/nexus.db
+      - key: NEXUS_PRIVACY_REDACT_SERIALS
+        value: "true"
