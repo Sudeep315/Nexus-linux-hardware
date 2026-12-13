@@ -1,0 +1,21 @@
+services:
+  nexus:
+    build:
+      context: ..
+      dockerfile: deployment/Dockerfile
+    container_name: nexus-platform
+    ports:
+      - "8000:8000"
+    environment:
+      - NEXUS_HOST=0.0.0.0
+      - NEXUS_PORT=8000
+      - NEXUS_AI_MODE=local
+      - NEXUS_OLLAMA_BASE_URL=http://host.docker.internal:11434
+    volumes:
+      - nexus_data:/app/data
+      - /sys:/sys:ro
+      - /proc:/host_proc:ro
+    restart: unless-stopped
+
+volumes:
+  nexus_data:

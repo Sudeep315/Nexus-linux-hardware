@@ -1,0 +1,51 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --nexus-bg: #f4f6f9;
+  --nexus-surface: #ffffff;
+  --nexus-elevated: #edf1f5;
+  --nexus-border: #d8e0ea;
+  --nexus-text: #0f172a;
+  --nexus-muted: #526075;
+  --nexus-accent: #0284c7;
+}
+
+html.dark {
+  --nexus-bg: #0b0f17;
+  --nexus-surface: #111824;
+  --nexus-elevated: #172030;
+  --nexus-border: #233044;
+  --nexus-text: #e6edf6;
+  --nexus-muted: #8b9bb4;
+  --nexus-accent: #22d3ee;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  background-color: var(--nexus-bg);
+  color: var(--nexus-text);
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--nexus-border);
+  border-radius: 9999px;
+}

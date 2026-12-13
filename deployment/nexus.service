@@ -1,0 +1,22 @@
+[Unit]
+Description=NEXUS Local Linux Hardware Intelligence & Diagnostics Platform
+After=network.target
+
+[Service]
+Type=simple
+User=nexus
+Group=nexus
+WorkingDirectory=/opt/nexus
+Environment="PYTHONPATH=/opt/nexus/backend"
+ExecStart=/opt/nexus/.venv/bin/uvicorn app.main:app --host 127.0.0.1 --port 8000
+Restart=on-failure
+RestartSec=5
+
+# Hardening
+NoNewPrivileges=false
+PrivateTmp=true
+ProtectSystem=strict
+ReadWritePaths=/opt/nexus/data
+
+[Install]
+WantedBy=multi-user.target
